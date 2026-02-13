@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "327437339582",
+    "firebase_url": "https://firecrackerapp-6b140-default-rtdb.firebaseio.com",
+    "project_id": "firecrackerapp-6b140",
+    "storage_bucket": "firecrackerapp-6b140.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327437339582:android:52c66d33cfb377530f47ef",
+        "android_client_info": {
+          "package_name": "com.example.firecrackerapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "327437339582-cekf1rc6g3gvkvsj57dfhmlandcrgegh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.firecrackerapp",
+            "certificate_hash": "6b2b7437405a57663cb8160d04dbeeafe24ceaa6"
+          }
+        },
+        {
+          "client_id": "327437339582-3im3985n54399a0kmod3j7k6sbe4bclm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYJemXmZ9eZJ4dmIoRmP74FaUOhl_4ijo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "327437339582-3im3985n54399a0kmod3j7k6sbe4bclm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#1A0033"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BROADCAST CENTER"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:layout_marginBottom="30dp"/>
+
+    <EditText
+        android:id="@+id/etNotifTitle"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Notification Title"
+        android:textColorHint="#AAAAAA"
+        android:textColor="#000000"
+        android:background="@android:drawable/editbox_background_normal"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etNotifMessage"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:hint="Type your message here..."
+        android:textColorHint="#AAAAAA"
+        android:textColor="#000000"
+        android:background="@android:drawable/editbox_background_normal"
+        android:padding="12dp"
+        android:gravity="top"
+        android:layout_marginBottom="24dp"/>
+
+    <RadioGroup
+        android:id="@+id/radioGroupTarget"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/rbAllUsers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="All Users"
+            android:textColor="#FFFFFF"
+            android:buttonTint="#FF9800"
+            android:checked="true"/>
+
+        <RadioButton
+            android:id="@+id/rbSingleUser"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Single User"
+            android:textColor="#FFFFFF"
+            android:buttonTint="#FF9800"
+            android:layout_marginStart="24dp"/>
+    </RadioGroup>
+
+    <EditText
+        android:id="@+id/etTargetMobile"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Enter Customer Mobile"
+        android:textColorHint="#AAAAAA"
+        android:textColor="#000000"
+        android:background="@android:drawable/editbox_background_normal"
+        android:paddingHorizontal="12dp"
+        android:inputType="phone"
+        android:visibility="gone"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/btnSendNotif"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="SEND ALERT NOW"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:backgroundTint="#FF5722"
+        android:textColor="#FFFFFF"/>
+
+</LinearLayout>

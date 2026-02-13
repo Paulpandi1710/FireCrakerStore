@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A0033"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add New Cracker"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#2A2A4A">
+
+            <ImageView
+                android:id="@+id/imgProductPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="60dp"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_camera"
+                app:tint="#555577" />
+
+            <TextView
+                android:id="@+id/tvImageCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tap to select images"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:layout_gravity="bottom"
+                android:padding="12dp"
+                android:background="#80000000"/>
+        </androidx.cardview.widget.CardView>
+
+        <EditText
+            android:id="@+id/etProductName"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Product Name"
+            android:textColor="#000000"
+            android:textColorHint="#9999AA"
+            android:background="@drawable/bg_search_input"
+            android:paddingStart="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <EditText
+                android:id="@+id/etOriginalPrice"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="55dp"
+                android:hint="MRP (₹)"
+                android:textColor="#000000"
+                android:textColorHint="#9999AA"
+                android:inputType="numberDecimal"
+                android:background="@drawable/bg_search_input"
+                android:paddingStart="16dp"
+                android:layout_marginEnd="8dp"/>
+
+            <EditText
+                android:id="@+id/etOfferPercentage"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="55dp"
+                android:hint="Offer %"
+                android:textColor="#000000"
+                android:textColorHint="#9999AA"
+                android:inputType="number"
+                android:background="@drawable/bg_search_input"
+                android:paddingStart="16dp"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etProductCategory"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Category (e.g. Rockets)"
+            android:textColor="#000000"
+            android:textColorHint="#9999AA"
+            android:background="@drawable/bg_search_input"
+            android:paddingStart="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etProductDesc"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="Description..."
+            android:textColor="#000000"
+            android:textColorHint="#9999AA"
+            android:background="@drawable/bg_search_input"
+            android:padding="16dp"
+            android:gravity="top"
+            android:layout_marginBottom="24dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnUploadProduct"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="UPLOAD TO SHOP"
+            android:backgroundTint="#FFD700"
+            android:textColor="#1A0033"
+            android:textStyle="bold"
+            android:textSize="16sp"/>
+
+    </LinearLayout>
+</ScrollView>
