@@ -53,7 +53,7 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
             }
 
             // 3. Status & Amount
-            holder.tvStatus.setText(order.getStatus());
+            holder.tvStatus.setText(order.getStatus() != null ? order.getStatus() : "Pending");
             holder.tvAmount.setText("₹" + order.getTotalAmount());
 
             // 4. User Details
@@ -63,11 +63,10 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
 
             holder.tvAddress.setText(order.getAddress() != null ? order.getAddress() : "No Address");
 
-            // 5. Product List Generation (NEW FEATURE)
+            // 5. Product List Generation
             StringBuilder productBuilder = new StringBuilder();
             if (order.getItems() != null && !order.getItems().isEmpty()) {
                 for (Product p : order.getItems()) {
-                    // Example: "- Rocket (x2) - ₹200"
                     productBuilder.append("- ").append(p.getName())
                             .append(" (x").append(p.getQuantity()).append(")\n");
                 }
@@ -87,7 +86,7 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
                 holder.tvPayment.setTextColor(Color.parseColor("#F57C00")); // Orange
             }
 
-            // 7. Status Styling
+            // 7. Status Styling & Button Logic
             if ("Delivered".equals(order.getStatus())) {
                 holder.btnDeliver.setVisibility(View.GONE);
                 holder.tvStatus.setBackgroundColor(Color.parseColor("#E8F5E9")); // Light Green Bg
@@ -97,7 +96,13 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
                 holder.tvStatus.setBackgroundColor(Color.parseColor("#FFF3E0")); // Light Orange Bg
                 holder.tvStatus.setTextColor(Color.parseColor("#EF6C00")); // Dark Orange Text
 
-                holder.btnDeliver.setOnClickListener(v -> markOrderDelivered(order));
+                holder.btnDeliver.setOnClickListener(v -> {
+                    if (order.getUserMobile() != null && order.getOrderId() != null) {
+                        markOrderDelivered(order);
+                    } else {
+                        Toast.makeText(context, "Error: Missing Order Data", Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
 
         } catch (Exception e) {
@@ -105,15 +110,40 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
         }
     }
 
+    // --- LOGIC TO UPDATE ORDER STATUS ---
     private void markOrderDelivered(Order order) {
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference("orders")
                 .child(order.getUserMobile())
                 .child(order.getOrderId());
 
         ref.child("status").setValue("Delivered").addOnSuccessListener(aVoid -> {
-            Toast.makeText(context, "Marked as Delivered!", Toast.LENGTH_SHORT).show();
-            // Optional: Send Notification Logic here
+            Toast.makeText(context, "Order Delivered!", Toast.LENGTH_SHORT).show();
+
+            // Trigger the notification immediately after status updates
+            sendNotificationToUser(order.getUserMobile(), "Order Delivered! 📦",
+                    "Your order #" + order.getOrderId() + " has been delivered.");
+        }).addOnFailureListener(e -> {
+            Toast.makeText(context, "Failed to update order status.", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    // --- IMPROVED NOTIFICATION METHOD WITH SUCCESS CHECKER ---
+    private void sendNotificationToUser(String mobile, String title, String message) {
+        DatabaseReference notifRef = FirebaseDatabase.getInstance().getReference("notifications").child(mobile);
+        String notifId = String.valueOf(System.currentTimeMillis());
+
+        NotificationModel notif = new NotificationModel(title, message, System.currentTimeMillis(), "System");
+
+        // Added Success and Failure Listeners to guarantee it is working
+        notifRef.child(notifId).setValue(notif)
+                .addOnSuccessListener(aVoid -> {
+                    // This proves the notification was saved to Firebase!
+                    Toast.makeText(context, "Notification sent to user!", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    // If something goes wrong, it will tell you here
+                    Toast.makeText(context, "Failed to send notification: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 
     @Override
@@ -128,11 +158,11 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvOrderId = itemView.findViewById(R.id.tvOrderId);
-            tvDate = itemView.findViewById(R.id.tvOrderDate); // New
+            tvDate = itemView.findViewById(R.id.tvOrderDate);
             tvStatus = itemView.findViewById(R.id.tvOrderStatus);
             tvUserDetails = itemView.findViewById(R.id.tvUserDetails);
             tvAddress = itemView.findViewById(R.id.tvUserAddress);
-            tvProductList = itemView.findViewById(R.id.tvProductList); // New
+            tvProductList = itemView.findViewById(R.id.tvProductList);
             tvPayment = itemView.findViewById(R.id.tvPaymentDetails);
             tvAmount = itemView.findViewById(R.id.tvOrderAmount);
             btnDeliver = itemView.findViewById(R.id.btnMarkDelivered);

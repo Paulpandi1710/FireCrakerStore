@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -26,25 +27,25 @@ import java.util.Locale;
 public class NotificationsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
+    private LinearLayout layoutNoNotif; // New
+    private TextView btnClearAll;       // New
     private ArrayList<NotificationModel> list;
     private NotifAdapter adapter;
+    private String userMobile;          // Stored globally now
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notifications);
 
+        // Bind Views
         recyclerView = findViewById(R.id.recyclerNotifications);
+        layoutNoNotif = findViewById(R.id.layoutNoNotif);
+        btnClearAll = findViewById(R.id.btnClearAll);
         ImageView btnBack = findViewById(R.id.btnBack);
 
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
-        }
-
-        if (recyclerView == null) {
-            Toast.makeText(this, "Error: Layout Mismatch", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
         }
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -52,12 +53,29 @@ public class NotificationsActivity extends AppCompatActivity {
         adapter = new NotifAdapter(list);
         recyclerView.setAdapter(adapter);
 
+        // Get User Mobile
         SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
-        String mobile = prefs.getString("mobile", "");
+        userMobile = prefs.getString("mobile", "");
 
-        if (!mobile.isEmpty()) {
-            loadData(mobile);
+        if (!userMobile.isEmpty()) {
+            loadData(userMobile);
         }
+
+        // --- NEW: CLEAR ALL BUTTON LOGIC ---
+        btnClearAll.setOnClickListener(v -> {
+            if (!userMobile.isEmpty() && !list.isEmpty()) {
+                // Delete from Firebase
+                DatabaseReference ref = FirebaseDatabase.getInstance().getReference("notifications").child(userMobile);
+                ref.removeValue().addOnSuccessListener(aVoid -> {
+                    Toast.makeText(this, "All notifications cleared", Toast.LENGTH_SHORT).show();
+                    list.clear();
+                    adapter.notifyDataSetChanged();
+                    updateUI(); // Show empty state
+                });
+            } else {
+                Toast.makeText(this, "Nothing to clear", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void loadData(String mobile) {
@@ -76,9 +94,25 @@ public class NotificationsActivity extends AppCompatActivity {
                 }
                 Collections.reverse(list);
                 adapter.notifyDataSetChanged();
+                updateUI(); // Check if list is empty
             }
             @Override public void onCancelled(@NonNull DatabaseError error) {}
         });
+    }
+
+    // --- NEW: HANDLE EMPTY STATE ---
+    private void updateUI() {
+        if (list.isEmpty()) {
+            recyclerView.setVisibility(View.GONE);
+            layoutNoNotif.setVisibility(View.VISIBLE);
+            btnClearAll.setAlpha(0.5f); // Dim the clear button
+            btnClearAll.setEnabled(false);
+        } else {
+            recyclerView.setVisibility(View.VISIBLE);
+            layoutNoNotif.setVisibility(View.GONE);
+            btnClearAll.setAlpha(1.0f); // Brighten the clear button
+            btnClearAll.setEnabled(true);
+        }
     }
 
     // INTERNAL ADAPTER CLASS
