@@ -31,7 +31,19 @@
         <activity android:name=".ProfileActivity" android:exported="false" />
         <activity android:name=".CartActivity" android:exported="false" />
         <activity android:name=".MyOrdersActivity" android:exported="false" />
-        <activity android:name=".ProductDetailsActivity" android:exported="false" />
+
+        <activity android:name=".ProductDetailsActivity" android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="www.firecrackerapp.com" />
+                <data android:pathPrefix="/details" />
+            </intent-filter>
+        </activity>
 
         <activity android:name=".NotificationsActivity" android:exported="false" />
 
