@@ -161,7 +161,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Password"
+                    android:text="Password (Locked)"
                     android:textColor="#9E9E9E"
                     android:textSize="12sp"
                     android:layout_marginBottom="6dp"
@@ -173,6 +173,7 @@
                     android:background="@drawable/bg_button_white"
                     android:paddingHorizontal="16dp"
                     android:drawableStart="@android:drawable/ic_lock_idle_lock"
+                    android:drawableEnd="@android:drawable/ic_lock_lock"
                     android:drawablePadding="12dp"
                     android:drawableTint="#757575"
                     android:inputType="textPassword"
@@ -181,58 +182,28 @@
                     android:enabled="false"
                     android:layout_marginBottom="24dp"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="12dp">
-
-                    <Button
-                        android:id="@+id/btnEditProfile"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="55dp"
-                        android:text="CHANGE ADDRESS"
-                        android:background="@drawable/bg_gradient_fire"
-                        app:backgroundTint="@null"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:layout_marginEnd="6dp"
-                        android:elevation="4dp"/>
-
-                    <Button
-                        android:id="@+id/btnSaveProfile"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="55dp"
-                        android:text="SAVE ADDRESS"
-                        android:background="@drawable/bg_gradient_fire"
-                        app:backgroundTint="@null"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:visibility="gone"
-                        android:elevation="4dp"/>
-                </LinearLayout>
-
                 <Button
-                    android:id="@+id/btnMyOrders"
+                    android:id="@+id/btnEditProfile"
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
-                    android:text="MY ORDERS"
-                    android:backgroundTint="#FFC107"
-                    android:textColor="#000000"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="12dp"
-                    android:elevation="2dp"/>
-
-                <Button
-                    android:id="@+id/btnLogout"
-                    android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:text="LOGOUT"
-                    android:backgroundTint="#424242"
+                    android:text="CHANGE ADDRESS"
+                    android:background="@drawable/bg_gradient_fire"
+                    app:backgroundTint="@null"
                     android:textColor="#FFFFFF"
-                    android:elevation="0dp"/>
+                    android:textStyle="bold"
+                    android:elevation="4dp"/>
+
+                <Button
+                    android:id="@+id/btnSaveProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="SAVE ADDRESS"
+                    android:background="@drawable/bg_gradient_fire"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    android:elevation="4dp"/>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>

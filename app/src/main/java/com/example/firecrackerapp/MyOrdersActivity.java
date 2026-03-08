@@ -1,8 +1,10 @@
 package com.example.firecrackerapp;
 
+import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -23,28 +25,28 @@ public class MyOrdersActivity extends AppCompatActivity {
 
     private RecyclerView recyclerOrders;
     private LinearLayout layoutNoOrders;
+    private Button btnClearMyOrders;
     private OrderAdapter adapter;
     private ArrayList<Order> orderList;
     private DatabaseReference databaseOrders;
+    private String userMobile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_my_orders); // Ensure this matches your XML name
+        setContentView(R.layout.activity_my_orders);
 
-        // 1. Link Views
         recyclerOrders = findViewById(R.id.recyclerOrders);
         layoutNoOrders = findViewById(R.id.layoutNoOrders);
+        btnClearMyOrders = findViewById(R.id.btnClearMyOrders);
 
-        // 2. Setup Recycler
         orderList = new ArrayList<>();
         adapter = new OrderAdapter(this, orderList);
         recyclerOrders.setLayoutManager(new LinearLayoutManager(this));
         recyclerOrders.setAdapter(adapter);
 
-        // 3. Get User Mobile
         SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
-        String userMobile = prefs.getString("mobile", "");
+        userMobile = prefs.getString("mobile", "");
 
         if (userMobile.isEmpty()) {
             Toast.makeText(this, "Please Login", Toast.LENGTH_SHORT).show();
@@ -52,9 +54,10 @@ public class MyOrdersActivity extends AppCompatActivity {
             return;
         }
 
-        // 4. Load Orders
         databaseOrders = FirebaseDatabase.getInstance().getReference("orders").child(userMobile);
         loadOrders();
+
+        btnClearMyOrders.setOnClickListener(v -> clearMyHistory());
     }
 
     private void loadOrders() {
@@ -65,11 +68,8 @@ public class MyOrdersActivity extends AppCompatActivity {
                 if (snapshot.exists()) {
                     for (DataSnapshot data : snapshot.getChildren()) {
                         Order order = data.getValue(Order.class);
-                        if (order != null) {
-                            orderList.add(order);
-                        }
+                        if (order != null) orderList.add(order);
                     }
-                    // Show newest orders first
                     Collections.reverse(orderList);
 
                     recyclerOrders.setVisibility(View.VISIBLE);
@@ -81,10 +81,29 @@ public class MyOrdersActivity extends AppCompatActivity {
                 }
             }
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(MyOrdersActivity.this, "Failed to load orders", Toast.LENGTH_SHORT).show();
-            }
+            @Override public void onCancelled(@NonNull DatabaseError error) { Toast.makeText(MyOrdersActivity.this, "Failed to load orders", Toast.LENGTH_SHORT).show(); }
         });
+    }
+
+    private void clearMyHistory() {
+        new AlertDialog.Builder(this)
+                .setTitle("Clear History")
+                .setMessage("Do you want to clear your Delivered and Cancelled orders?")
+                .setPositiveButton("Clear", (dialog, which) -> {
+                    databaseOrders.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            for (DataSnapshot data : snapshot.getChildren()) {
+                                String status = data.child("status").getValue(String.class);
+                                if ("Delivered".equals(status) || "Cancelled".equals(status)) {
+                                    data.getRef().removeValue();
+                                }
+                            }
+                            Toast.makeText(MyOrdersActivity.this, "History Cleared", Toast.LENGTH_SHORT).show();
+                        }
+                        @Override public void onCancelled(@NonNull DatabaseError error) {}
+                    });
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

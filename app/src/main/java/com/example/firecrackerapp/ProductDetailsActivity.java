@@ -1,10 +1,12 @@
 package com.example.firecrackerapp;
 
+import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Paint;
 import android.net.Uri;
 import android.os.Build;
@@ -21,7 +23,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 import com.bumptech.glide.Glide;
@@ -50,6 +54,7 @@ public class ProductDetailsActivity extends AppCompatActivity {
     private String userName = "User";
 
     private static final int UPI_PAYMENT_REQUEST = 999;
+    private static final int SHARE_PERMISSION_CODE = 100; // NEW: Permission Code
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,11 +66,8 @@ public class ProductDetailsActivity extends AppCompatActivity {
         tvImageCountBadge = findViewById(R.id.tvImageCountBadge);
         tvName = findViewById(R.id.tvDetailName);
         tvPrice = findViewById(R.id.tvDetailPrice);
-
-        // Critical: Linking these restores the offer features
         tvOriginalPrice = findViewById(R.id.tvOriginalPrice);
         tvOfferBadge = findViewById(R.id.tvOfferBadge);
-
         tvDesc = findViewById(R.id.tvDetailDesc);
         btnAddToCart = findViewById(R.id.btnDetailAddToCart);
         btnOrderNow = findViewById(R.id.btnDetailOrderNow);
@@ -100,8 +102,41 @@ public class ProductDetailsActivity extends AppCompatActivity {
         btnAddToCart.setOnClickListener(v -> addToCart());
         btnOrderNow.setOnClickListener(v -> showDirectPaymentSheet());
 
+        // NEW: Calls permission check instead of directly sharing
         if (btnShare != null) {
-            btnShare.setOnClickListener(v -> shareProductOnWhatsApp());
+            btnShare.setOnClickListener(v -> checkSharePermission());
+        }
+    }
+
+    // --- NEW: Ask for Permission Popup ---
+    private void checkSharePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13+
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_MEDIA_IMAGES}, SHARE_PERMISSION_CODE);
+            } else {
+                shareProductOnWhatsApp();
+            }
+        } else {
+            // Android 12 and below
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, SHARE_PERMISSION_CODE);
+            } else {
+                shareProductOnWhatsApp();
+            }
+        }
+    }
+
+    // --- NEW: Handle User clicking "Allow" or "Deny" ---
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == SHARE_PERMISSION_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                shareProductOnWhatsApp(); // User allowed
+            } else {
+                Toast.makeText(this, "Permission required to share.", Toast.LENGTH_SHORT).show(); // User denied
+            }
         }
     }
 
@@ -132,7 +167,6 @@ public class ProductDetailsActivity extends AppCompatActivity {
                         tvDesc.setText(currentProduct.getDescription());
                         tvPrice.setText("₹" + currentProduct.getPrice());
 
-                        // --- RESTORED OFFER LOGIC ---
                         if (currentProduct.getOfferPercentage() > 0) {
                             tvOriginalPrice.setText("₹" + currentProduct.getOriginalPrice());
                             tvOriginalPrice.setPaintFlags(tvOriginalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -143,7 +177,6 @@ public class ProductDetailsActivity extends AppCompatActivity {
                             tvOriginalPrice.setVisibility(View.GONE);
                             tvOfferBadge.setVisibility(View.GONE);
                         }
-                        // ---------------------------
 
                         ArrayList<String> images = currentProduct.getImages();
                         if (images == null || images.isEmpty()) {
@@ -265,7 +298,6 @@ public class ProductDetailsActivity extends AppCompatActivity {
         return txnId;
     }
 
-    // --- NOTIFICATION & ORDER LOGIC ---
     private void placeDirectOrder(String method, String payStatus, String txnId, double amount) {
         DatabaseReference orderRef = FirebaseDatabase.getInstance().getReference("orders").child(userMobile);
         String orderId = String.valueOf(System.currentTimeMillis());

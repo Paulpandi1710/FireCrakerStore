@@ -50,19 +50,9 @@
                             android:layout_weight="1"
                             android:text="FireCracker Store"
                             android:textColor="@color/white"
-                            android:textSize="20sp"
+                            android:textSize="22sp"
                             android:textStyle="bold"
                             android:fontFamily="sans-serif-black"/>
-
-                        <ImageButton
-                            android:id="@+id/action_profile"
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
-                            android:src="@android:drawable/ic_menu_myplaces"
-                            android:background="@drawable/bg_gradient_fire"
-                            app:tint="@color/white"
-                            android:padding="8dp"
-                            android:elevation="4dp"/>
 
                         <FrameLayout
                             android:layout_width="wrap_content"
@@ -70,40 +60,24 @@
                             android:layout_marginStart="8dp">
 
                             <ImageButton
-                                android:id="@+id/action_notifications"
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:src="@android:drawable/ic_popup_reminder"
+                                android:id="@+id/action_main_menu"
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/ic_menu_hamburger"
                                 android:background="@drawable/bg_gradient_fire"
                                 app:tint="@color/white"
-                                android:padding="8dp"
+                                android:padding="12dp"
                                 android:elevation="4dp"/>
 
-                            <TextView
-                                android:id="@+id/tvNotificationBadge"
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:text="0"
-                                android:textSize="9sp"
-                                android:textStyle="bold"
-                                android:textColor="#FFFFFF"
-                                android:gravity="center"
+                            <View
+                                android:id="@+id/tvMenuBadgeDot"
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
                                 android:background="@drawable/bg_red_badge"
                                 android:layout_gravity="top|end"
                                 android:elevation="10dp"
                                 android:visibility="gone"/>
                         </FrameLayout>
-
-                        <ImageButton
-                            android:id="@+id/action_cart"
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
-                            android:src="@android:drawable/ic_menu_agenda"
-                            android:background="@drawable/bg_gradient_fire"
-                            app:tint="@color/white"
-                            android:padding="8dp"
-                            android:layout_marginStart="8dp"
-                            android:elevation="4dp"/>
                     </LinearLayout>
                 </androidx.appcompat.widget.Toolbar>
 
@@ -111,13 +85,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="16dp"
-                    android:layout_marginTop="5dp">
+                    android:layout_marginTop="8dp">
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        app:cardCornerRadius="8dp"
-                        app:cardElevation="4dp"
+                        android:layout_height="50dp"
+                        app:cardCornerRadius="25dp"
+                        app:cardElevation="6dp"
                         app:cardBackgroundColor="@color/white">
 
                         <LinearLayout
@@ -125,7 +99,7 @@
                             android:layout_height="match_parent"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:paddingHorizontal="12dp">
+                            android:paddingHorizontal="16dp">
 
                             <ImageView
                                 android:layout_width="24dp"
@@ -138,9 +112,11 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:background="@null"
-                                android:hint="Search rockets..."
+                                android:hint="Search rockets, sparklers..."
                                 android:textSize="15sp"
                                 android:textColor="#212121"
+                                android:textColorHint="#9E9E9E"
+                                android:layout_marginStart="10dp"
                                 android:maxLines="1"
                                 android:inputType="text"/>
                         </LinearLayout>
@@ -183,8 +159,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="190dp"
                 android:layout_margin="16dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp">
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/viewPagerBanner"
                     android:layout_width="match_parent"
@@ -219,81 +195,81 @@
                     <Button
                         android:id="@+id/btnCatAll"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="All"
                         android:textColor="#FFFFFF"
                         android:background="@drawable/bg_gradient_fire"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"
                         android:textStyle="bold"
                         android:elevation="4dp"/>
 
                     <Button
                         android:id="@+id/btnCatGiftBoxes"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Gift Boxes"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
 
                     <Button
                         android:id="@+id/btnCatSparklers"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Sparklers"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
 
                     <Button
                         android:id="@+id/btnCatRockets"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Rockets"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
 
                     <Button
                         android:id="@+id/btnCatGarlands"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Garlands"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
 
                     <Button
                         android:id="@+id/btnCatFlowerPots"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Flower Pots"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
 
                     <Button
                         android:id="@+id/btnCatChakkars"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="45dp"
                         android:text="Chakkars"
                         android:textColor="#212121"
                         android:background="@drawable/bg_button_white"
                         app:backgroundTint="@null"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="12sp"/>
+                        android:layout_marginEnd="12dp"
+                        android:textSize="13sp"/>
                 </LinearLayout>
             </HorizontalScrollView>
 
@@ -305,18 +281,19 @@
                 android:layout_marginBottom="12dp"
                 android:gravity="center_vertical">
 
-                <View
-                    android:layout_width="5dp"
-                    android:layout_height="24dp"
-                    android:background="@drawable/bg_gradient_fire"
-                    android:layout_marginEnd="10dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔥"
+                    android:textSize="22sp"
+                    android:layout_marginEnd="8dp"/>
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Best Selling Crackers"
-                    android:textSize="18sp"
+                    android:textSize="19sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"/>
             </LinearLayout>

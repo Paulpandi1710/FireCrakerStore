@@ -1,57 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="#12002F"> <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_gradient_fire"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="20dp"
+    android:elevation="8dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
+        android:layout_weight="1"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_gradient_header"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="All Customer Orders"
+            android:text="All Orders"
             android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            android:textStyle="bold"/>
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-black"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Manage and Track Deliveries"
-            android:textColor="#E0E0E0"
+            android:text="Manage Deliveries &amp; History"
+            android:textColor="#EEEEEE"
             android:textSize="14sp"
-            android:layout_marginTop="4dp"/>
+            android:textStyle="bold"
+            android:layout_marginTop="2dp"/>
     </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerOrders"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="8dp"
-        android:clipToPadding="false"/>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
+    <Button
+        android:id="@+id/btnClearOrders"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:visibility="gone"
-        android:layout_marginTop="20dp"/>
+        android:layout_height="42dp"
+        android:text="CLEAR OLD"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#212121"
+        android:textStyle="bold"
+        app:cornerRadius="8dp"
+        android:elevation="4dp"/>
+</LinearLayout>
 
-    <TextView
-        android:id="@+id/tvNoOrders"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="No Orders Received Yet"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:textColor="#757575"
-        android:visibility="gone"/>
+        android:layout_height="match_parent">
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerOrders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:clipToPadding="false"/>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="#FF9800"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tvNoOrders"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No Orders Found\nEverything is up to date."
+            android:gravity="center"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:drawableTopCompat="@android:drawable/ic_menu_agenda"
+            app:drawableTint="#FF9800"
+            android:drawablePadding="16dp"
+            android:visibility="gone"
+            android:alpha="0.8"/>
+
+    </FrameLayout>
 </LinearLayout>

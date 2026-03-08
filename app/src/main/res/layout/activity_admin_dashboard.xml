@@ -162,15 +162,30 @@
                 app:cardCornerRadius="16dp"
                 app:cardBackgroundColor="#212121"
                 app:cardElevation="6dp">
-                <LinearLayout
+
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="130dp"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="16dp">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_popup_reminder" app:tint="#FFD700"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Send Alert" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="8dp"/>
-                </LinearLayout>
+                    android:layout_height="130dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="16dp">
+                        <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_help" app:tint="#FFD700"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Support &amp; Alerts" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/badgeSupport"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/bg_red_badge"
+                        android:visibility="gone"/>
+                </FrameLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView

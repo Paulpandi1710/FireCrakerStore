@@ -1,93 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#1A0033"
-    android:gravity="center_horizontal">
+    android:background="#1A0033">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="BROADCAST CENTER"
+        android:text="SUPPORT &amp; ALERTS"
         android:textColor="#FFFFFF"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:letterSpacing="0.1"
-        android:layout_marginBottom="30dp"/>
-
-    <EditText
-        android:id="@+id/etNotifTitle"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:hint="Notification Title"
-        android:textColorHint="#AAAAAA"
-        android:textColor="#000000"
-        android:background="@android:drawable/editbox_background_normal"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="16dp"/>
-
-    <EditText
-        android:id="@+id/etNotifMessage"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:hint="Type your message here..."
-        android:textColorHint="#AAAAAA"
-        android:textColor="#000000"
-        android:background="@android:drawable/editbox_background_normal"
-        android:padding="12dp"
-        android:gravity="top"
-        android:layout_marginBottom="24dp"/>
-
-    <RadioGroup
-        android:id="@+id/radioGroupTarget"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="16dp">
+        android:padding="16dp"/>
 
-        <RadioButton
-            android:id="@+id/rbAllUsers"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="All Users"
-            android:textColor="#FFFFFF"
-            android:buttonTint="#FF9800"
-            android:checked="true"/>
-
-        <RadioButton
-            android:id="@+id/rbSingleUser"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Single User"
-            android:textColor="#FFFFFF"
-            android:buttonTint="#FF9800"
-            android:layout_marginStart="24dp"/>
-    </RadioGroup>
-
-    <EditText
-        android:id="@+id/etTargetMobile"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:hint="Enter Customer Mobile"
-        android:textColorHint="#AAAAAA"
-        android:textColor="#000000"
-        android:background="@android:drawable/editbox_background_normal"
-        android:paddingHorizontal="12dp"
-        android:inputType="phone"
-        android:visibility="gone"
-        android:layout_marginBottom="24dp"/>
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-    <Button
-        android:id="@+id/btnSendNotif"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="SEND ALERT NOW"
-        android:textStyle="bold"
-        android:textSize="16sp"
-        android:backgroundTint="#FF5722"
-        android:textColor="#FFFFFF"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#2A0B4A">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Send Notification"
+                        android:textColor="#FF9800"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp"/>
+
+                    <EditText
+                        android:id="@+id/etNotifTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:hint="Title (e.g. Order Update)"
+                        android:textColorHint="#AAAAAA"
+                        android:textColor="#000000"
+                        android:background="@drawable/bg_button_white"
+                        android:paddingHorizontal="12dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <EditText
+                        android:id="@+id/etNotifMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:hint="Type message..."
+                        android:textColorHint="#AAAAAA"
+                        android:textColor="#000000"
+                        android:background="@drawable/bg_button_white"
+                        android:padding="12dp"
+                        android:gravity="top"
+                        android:layout_marginBottom="12dp"/>
+
+                    <RadioGroup
+                        android:id="@+id/radioGroupTarget"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+                        <RadioButton android:id="@+id/rbAllUsers" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" android:textColor="#FFF" android:buttonTint="#FF9800" android:checked="true"/>
+                        <RadioButton android:id="@+id/rbSingleUser" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Single User" android:textColor="#FFF" android:buttonTint="#FF9800" android:layout_marginStart="16dp"/>
+                    </RadioGroup>
+
+                    <EditText
+                        android:id="@+id/etTargetMobile"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:hint="Customer Mobile No."
+                        android:textColorHint="#AAAAAA"
+                        android:textColor="#000000"
+                        android:background="@drawable/bg_button_white"
+                        android:paddingHorizontal="12dp"
+                        android:inputType="phone"
+                        android:visibility="gone"
+                        android:layout_marginBottom="12dp"/>
+
+                    <Button
+                        android:id="@+id/btnSendNotif"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="SEND"
+                        android:textStyle="bold"
+                        android:backgroundTint="#FF5722"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Customer Requests"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnClearAlerts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="35dp"
+                    android:text="CLEAR ALL"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:backgroundTint="#D32F2F" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSupportMessages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="20dp"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_button_white"
+    android:orientation="vertical"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp"
+    android:elevation="10dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Main Menu"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1A0033"
+        android:paddingHorizontal="24dp"
+        android:layout_marginBottom="8dp"/>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" />
+
+    <LinearLayout android:id="@+id/menuProfile" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="#FF5722"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Profile" android:textSize="16sp" android:textColor="#333333" android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/menuOrders" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#FF5722"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Orders" android:textSize="16sp" android:textColor="#333333" android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/menuCart" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_agenda" app:tint="#FF5722"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My Cart" android:textSize="16sp" android:textColor="#333333" android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/menuNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_popup_reminder" app:tint="#FF5722"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notifications" android:textSize="16sp" android:textColor="#333333" android:layout_marginStart="16dp"/>
+        <TextView android:id="@+id/tvMenuNotifBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#FFFFFF" android:background="@drawable/bg_red_badge" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:textSize="12sp" android:textStyle="bold" android:layout_marginStart="12dp" android:visibility="gone"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/menuCustomerCare" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_help" app:tint="#FF5722"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Customer Care" android:textSize="16sp" android:textColor="#333333" android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginVertical="4dp"/>
+
+    <LinearLayout android:id="@+id/menuLogout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_close_clear_cancel" app:tint="#D32F2F"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Logout" android:textSize="16sp" android:textStyle="bold" android:textColor="#D32F2F" android:layout_marginStart="16dp"/>
+    </LinearLayout>
+
+</LinearLayout>
